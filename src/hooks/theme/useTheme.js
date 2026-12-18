@@ -1,14 +1,14 @@
-import { useContext, createContext } from 'react';
+import { useContext, createContext } from 'react'
 
-export const dark = 'dark';
-export const light = 'light';
+export const dark = 'dark'
+export const light = 'light'
 export const themes = {
   dark,
-  light
-};
+  light,
+}
 
-export const ThemesContext = createContext();
+export const ThemesContext = createContext()
 
 export function useTheme() {
-  return useContext(ThemesContext);
+  return useContext(ThemesContext)
 }

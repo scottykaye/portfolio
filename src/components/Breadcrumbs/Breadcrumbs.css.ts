@@ -1,5 +1,5 @@
-import { style } from '@vanilla-extract/css';
-import { theme } from '../../theme/theme.css';
+import { style } from '@vanilla-extract/css'
+import { theme } from '../../theme/theme.css'
 
 export const breadcrumb = style({
   // overriding list defaults
@@ -12,7 +12,7 @@ export const breadcrumb = style({
       marginInline: theme.space[100],
     },
   },
-});
+})
 
 export const breadcrumbs = style({
   display: 'flex',
@@ -25,4 +25,4 @@ export const breadcrumbs = style({
       display: 'none',
     },
   },
-});
+})

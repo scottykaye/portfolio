@@ -7,10 +7,10 @@
 /* eslint-disable no-plusplus */
 /* eslint-disable react/jsx-no-constructed-context-values */
 /* eslint-disable no-console */
-import React, { useEffect } from 'react';
-import cx from 'clsx';
-import useOnClickOutside from '../useOnClickOutside';
-import * as styles from './Select.css';
+import React, { useEffect } from 'react'
+import cx from 'clsx'
+import useOnClickOutside from '../useOnClickOutside'
+import * as styles from './Select.css'
 // import { useCombobox } from "downshift";
 
 export function X({ className }) {
@@ -18,7 +18,7 @@ export function X({ className }) {
     <svg viewBox="0 0 16 16" className={className}>
       <path d="M2 .594l-1.406 1.406.688.719 5.281 5.281-5.281 5.281-.688.719 1.406 1.406.719-.688 5.281-5.281 5.281 5.281.719.688 1.406-1.406-.688-.719-5.281-5.281 5.281-5.281.688-.719-1.406-1.406-.719.688-5.281 5.281-5.281-5.281-.719-.688z" />
     </svg>
-  );
+  )
 }
 
 export function ChevronDown({ className }) {
@@ -29,45 +29,36 @@ export function ChevronDown({ className }) {
         transform="translate(5.000000, 3.207107) rotate(90.000000) translate(-5.000000, -3.207107) "
       />
     </svg>
-  );
+  )
 }
 
-export const SelectContext = React.createContext(null);
+export const SelectContext = React.createContext(null)
 
 export const Option = React.forwardRef(function OptionValue(
-  {
-    value,
-    isMultiSelect,
-    onClick = () => { },
-    isFocused,
-    ...props
-  },
+  { value, isMultiSelect, onClick = () => {}, isFocused, ...props },
   ref,
 ) {
-  const {
-    values, setValues, setIsOpen, focusedValue,
-  } = React.useContext(
-    SelectContext,
-  );
+  const { values, setValues, setIsOpen, focusedValue } =
+    React.useContext(SelectContext)
 
   const handleClick = (e) => {
     if (!isMultiSelect) {
-      setValues([value]);
-      setIsOpen(false);
+      setValues([value])
+      setIsOpen(false)
     }
 
     if (isMultiSelect) {
       setValues((prevState) => {
         if (!prevState.includes(value)) {
-          return [...prevState, value];
+          return [...prevState, value]
         }
 
-        return prevState.filter((item) => item !== value);
-      });
+        return prevState.filter((item) => item !== value)
+      })
     }
 
-    onClick(e);
-  };
+    onClick(e)
+  }
 
   if (!isMultiSelect) {
     return (
@@ -85,7 +76,7 @@ export const Option = React.forwardRef(function OptionValue(
       >
         {value}
       </span>
-    );
+    )
   }
   return (
     <span
@@ -96,7 +87,7 @@ export const Option = React.forwardRef(function OptionValue(
       })}
       onClick={handleClick}
       onKeyDown={() => {
-        console.log('test');
+        console.log('test')
       }}
       tabIndex={0}
     >
@@ -109,41 +100,41 @@ export const Option = React.forwardRef(function OptionValue(
       />
       {value}
     </span>
-  );
-});
+  )
+})
 
 function Select(props) {
-  const [isOpen, setIsOpen] = React.useState(false);
-  const [values, setValues] = React.useState([]);
-  const [isFocused, setIsFocused] = React.useState(false);
-  const [focusedValue, setFocusedValue] = React.useState(Number(-1));
-  const [isTyped, setIsTyped] = React.useState('');
-  const [childRefs, setChildRefs] = React.useState([]);
+  const [isOpen, setIsOpen] = React.useState(false)
+  const [values, setValues] = React.useState([])
+  const [isFocused, setIsFocused] = React.useState(false)
+  const [focusedValue, setFocusedValue] = React.useState(Number(-1))
+  const [isTyped, setIsTyped] = React.useState('')
+  const [childRefs, setChildRefs] = React.useState([])
 
   // Create a ref that we add to the element for which we want to detect outside clicks
-  const ref = React.useRef();
+  const ref = React.useRef()
 
   function handleClick(e) {
-    setIsOpen((prevState) => !prevState);
+    setIsOpen((prevState) => !prevState)
   }
 
   function handleFocus() {
-    setIsFocused(true);
+    setIsFocused(true)
     // setIsOpen(true);
   }
 
   function handleBlur() {
     if (props.isMultiSelect) {
-      setFocusedValue(-1);
+      setFocusedValue(-1)
     } else {
-      const value = values[0];
-      let focusedValue = -1;
+      const value = values[0]
+      let focusedValue = -1
       if (value) {
         focusedValue = props.options.findIndex(
           (option) => option.value === value,
-        );
+        )
       }
-      setFocusedValue(focusedValue);
+      setFocusedValue(focusedValue)
     }
   }
 
@@ -154,191 +145,195 @@ function Select(props) {
         if (option.value === props.options[focusedValue]?.value) {
           if (childRefs[focusedValue]) {
             if (childRefs[focusedValue]?.focus) {
-              childRefs[focusedValue].focus();
+              childRefs[focusedValue].focus()
               if (e.key === ' ' || e.key === 'Enter') {
-                setValues([childRefs[focusedValue].textContent]);
+                setValues([childRefs[focusedValue].textContent])
               }
               // console.log('test', childRefs[focusedValue], document.activeElement);}
             }
           }
           // childRefs?.[index].focus();
         }
-      });
+      })
     }
 
     switch (e.key) {
       case ' ':
-        e.preventDefault();
+        e.preventDefault()
         if (isOpen) {
           if (!props.isMultiSelect) {
-            setIsOpen(false);
+            setIsOpen(false)
           }
           if (props.isMultiSelect && focusedValue !== -1) {
             setValues((prevState) => {
               const value = props.options[focusedValue]
                 ? props.options[focusedValue].value
-                : [];
-              const index = prevState?.indexOf(value);
+                : []
+              const index = prevState?.indexOf(value)
 
               if (index === -1) {
-                return [...prevState, value];
+                return [...prevState, value]
               }
-              return prevState.filter((item) => item !== value);
-            });
+              return prevState.filter((item) => item !== value)
+            })
           }
         } else {
-          setIsOpen(true);
+          setIsOpen(true)
         }
-        break;
+        break
       case 'Escape':
       case 'Tab':
         if (isOpen) {
-          e.preventDefault();
-          setIsOpen(false);
+          e.preventDefault()
+          setIsOpen(false)
         }
-        break;
+        break
       case 'Enter':
-        setIsOpen((prevState) => !prevState);
-        break;
+        setIsOpen((prevState) => !prevState)
+        break
       case 'ArrowDown':
-        e.preventDefault();
+        e.preventDefault()
 
         setFocusedValue((prevState) => {
           if (prevState < props.options.length - 1) {
-            let nextValue = prevState;
-            nextValue++;
+            let nextValue = prevState
+            nextValue++
 
             if (!props.isMultiSelect) {
-              setValues([props.options[nextValue].value]);
+              setValues([props.options[nextValue].value])
             }
 
-            return nextValue;
+            return nextValue
           }
 
           if (prevState > props.options.length - 1) {
             if (!props.isMultiSelect) {
-              setValues([props.options[props.options.length - 1].value]);
-              return props.options.length - 1;
+              setValues([props.options[props.options.length - 1].value])
+              return props.options.length - 1
             }
           }
 
           if (!props.isMultiSelect) {
-            setValues([props.options[0].value]);
+            setValues([props.options[0].value])
           }
 
-          return 0;
-        });
-        break;
+          return 0
+        })
+        break
       case 'ArrowUp':
-        e.preventDefault();
+        e.preventDefault()
 
         setFocusedValue((prevState) => {
           if (prevState > 1) {
-            let nextValue = prevState;
-            nextValue--;
+            let nextValue = prevState
+            nextValue--
 
             if (!props.isMultiSelect) {
-              setValues([props.options[nextValue].value]);
+              setValues([props.options[nextValue].value])
             }
 
-            return nextValue;
+            return nextValue
           }
           if (prevState < 1) {
             if (!props.isMultiSelect) {
-              setValues([props.options[props.options.length - 1].value]);
+              setValues([props.options[props.options.length - 1].value])
             }
 
-            return props.options.length - 1;
+            return props.options.length - 1
           }
 
           if (!props.isMultiSelect) {
-            setValues([props.options[0].value]);
+            setValues([props.options[0].value])
           }
 
-          return 0;
-        });
-        break;
+          return 0
+        })
+        break
       default:
         if (/^[a-z0-9]$/i.test(e.key)) {
-          const char = e.key;
-          clearTimeout(() => {});
+          const char = e.key
+          clearTimeout(() => {})
           setTimeout(() => {
-            setIsTyped('');
-          }, 1000);
+            setIsTyped('')
+          }, 1000)
           setIsTyped((prevState) => {
-            const typed = prevState + char;
-            const re = new RegExp(`^${typed}`, 'i');
-            const index = props.options.findIndex((option) => re.test(option.value));
+            const typed = prevState + char
+            const re = new RegExp(`^${typed}`, 'i')
+            const index = props.options.findIndex((option) =>
+              re.test(option.value),
+            )
 
             if (index === -1) {
-              return typed;
+              return typed
             }
             if (props.isMultiSelect) {
-              setFocusedValue(index);
-              return typed;
+              setFocusedValue(index)
+              return typed
             }
-            setValues([props.options[index].value]);
-            setFocusedValue(index);
+            setValues([props.options[index].value])
+            setFocusedValue(index)
 
-            return typed;
-          });
+            return typed
+          })
         }
-        break;
+        break
     }
   }
 
   function assignChildRefs(node) {
     if (!node) {
-      return [];
+      return []
     }
 
     setChildRefs((prevState) => {
       if (!prevState.includes(node)) {
-        return [...prevState, node];
+        return [...prevState, node]
       }
-      return prevState;
-    });
+      return prevState
+    })
 
-    return null;
+    return null
   }
 
   // Call hook passing in the ref and a function to call on outside click
   useOnClickOutside(ref, () => {
-    setIsOpen(false);
-    setIsFocused(false);
-  });
+    setIsOpen(false)
+    setIsFocused(false)
+  })
 
-  const context = React.useMemo(() => ({
-    isOpen,
-    setIsOpen,
-    values,
-    setValues,
-    isFocused,
-    setIsFocused,
-    isTyped,
-    setIsTyped,
-    focusedValue,
-    setFocusedValue,
-  }), [
-    isOpen,
-    setIsOpen,
-    values,
-    setValues,
-    isFocused,
-    setIsFocused,
-    isTyped,
-    setIsTyped,
-    focusedValue,
-    setFocusedValue]);
+  const context = React.useMemo(
+    () => ({
+      isOpen,
+      setIsOpen,
+      values,
+      setValues,
+      isFocused,
+      setIsFocused,
+      isTyped,
+      setIsTyped,
+      focusedValue,
+      setFocusedValue,
+    }),
+    [
+      isOpen,
+      setIsOpen,
+      values,
+      setValues,
+      isFocused,
+      setIsFocused,
+      isTyped,
+      setIsTyped,
+      focusedValue,
+      setFocusedValue,
+    ],
+  )
 
   useEffect(() => {
-    setValues([...props.defaultValue]);
-  }, [props.defaultValue]);
+    setValues([...props.defaultValue])
+  }, [props.defaultValue])
 
   return (
-    <SelectContext.Provider
-      value={{ ...context, onKeyDown: handleKeyDown }}
-    >
+    <SelectContext.Provider value={{ ...context, onKeyDown: handleKeyDown }}>
       <div className={styles.wrapper} ref={ref}>
         {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
         <div
@@ -354,7 +349,6 @@ function Select(props) {
           onFocus={handleFocus}
           onBlur={handleBlur}
           onKeyDown={handleKeyDown}
-
         >
           {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
           <label
@@ -368,25 +362,27 @@ function Select(props) {
           <div className={styles.labels.placeholder} style={{ zIndex: 1 }}>
             {values?.length > 0
               ? values.map((value, index) => {
-                const Component = props.component ? props.component : 'span';
+                  const Component = props.component ? props.component : 'span'
 
-                return (
-                  <Component key={value}>
-                    {value}
-                    {Component === 'span'
-                        && values.length - 1 > index
-                        && ', '}
-                  </Component>
-                );
-              })
+                  return (
+                    <Component key={value}>
+                      {value}
+                      {Component === 'span' &&
+                        values.length - 1 > index &&
+                        ', '}
+                    </Component>
+                  )
+                })
               : props.placeholder}
           </div>
-          <ChevronDown className={isOpen ? styles.icons.up : styles.icons.down} />
+          <ChevronDown
+            className={isOpen ? styles.icons.up : styles.icons.down}
+          />
         </div>
         {isOpen && (
-        <div className={styles.optionsContainer}>
-          {props.options
-              && props.options.map((option, index) => (
+          <div className={styles.optionsContainer}>
+            {props.options &&
+              props.options.map((option, index) => (
                 <Option
                   {...props.options[index]}
                   onKeyDown={handleKeyDown}
@@ -396,12 +392,12 @@ function Select(props) {
                   isMultiSelect={props.isMultiSelect}
                 />
               ))}
-          {props.children && props.children}
-        </div>
+            {props.children && props.children}
+          </div>
         )}
       </div>
     </SelectContext.Provider>
-  );
+  )
 }
 
-export default Select;
+export default Select

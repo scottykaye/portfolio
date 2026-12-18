@@ -1,1 +1,1 @@
-export { default } from './useNavigation';
+export { default } from './useNavigation'

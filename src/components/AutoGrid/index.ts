@@ -1,1 +1,1 @@
-export { default } from './AutoGrid';
+export { default } from './AutoGrid'

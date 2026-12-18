@@ -1,15 +1,15 @@
-import { style, createVar } from '@vanilla-extract/css';
-import { theme } from '../../theme/theme.css';
+import { style, createVar } from '@vanilla-extract/css'
+import { theme } from '../../theme/theme.css'
 
 export const toggleStyle = style({
   position: 'relative',
-});
+})
 
 // Size is the base building block for each item. Based on this size the width and height and label space will be set
-const size = '40px';
+const size = '40px'
 
-const width = createVar();
-const height = createVar();
+const width = createVar()
+const height = createVar()
 
 export const checkStyles = style({
   vars: {
@@ -28,9 +28,7 @@ export const checkStyles = style({
   transition:
     'color 200ms ease, background-color 200ms ease, transform 200ms ease-in-out, box-shadow 200ms ease',
 
-  ':checked': {
-
-  },
+  ':checked': {},
 
   '::after': {
     content: '',
@@ -38,7 +36,8 @@ export const checkStyles = style({
     backgroundColor: theme.colors.background,
     width: '50%',
     height: '100%',
-    transition: 'background-color 200ms ease-in-out, transform 200ms ease-in-out',
+    transition:
+      'background-color 200ms ease-in-out, transform 200ms ease-in-out',
   },
 
   ':hover': {
@@ -67,7 +66,7 @@ export const checkStyles = style({
       boxShadow: `0 0 0 2px ${theme.colors.inverse}, 0 0 0 4px ${theme.colors.normal}`,
     },
   },
-});
+})
 
 // If we wanted label styles
 

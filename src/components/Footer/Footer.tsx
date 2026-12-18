@@ -1,9 +1,9 @@
-import React from 'react';
-import * as styles from './Footer.css';
-import Wrapper from '../Wrapper';
+import React from 'react'
+import * as styles from './Footer.css'
+import Wrapper from '../Wrapper'
 
 interface Props {
-  children: React.ReactNode;
+  children: React.ReactNode
 }
 
 export default function Footer({ children }: Props) {
@@ -13,9 +13,9 @@ export default function Footer({ children }: Props) {
         <div className={styles.footerInnerStyle}>{children}</div>
       </Wrapper>
     </footer>
-  );
+  )
 }
 
 export function FooterRightContainer({ children }: Props) {
-  return <div className={styles.rightStyle}>{children}</div>;
+  return <div className={styles.rightStyle}>{children}</div>
 }

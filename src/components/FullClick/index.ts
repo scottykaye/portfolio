@@ -1,1 +1,1 @@
-export { default } from './FullClick';
+export { default } from './FullClick'
