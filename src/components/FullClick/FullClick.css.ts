@@ -1,8 +1,6 @@
-import { style } from '@vanilla-extract/css';
+import { style } from '@vanilla-extract/css'
 
-export const base = style(
-  {
-    position: 'absolute',
-    inset: -5,
-  },
-);
+export const base = style({
+  position: 'absolute',
+  inset: -5,
+})

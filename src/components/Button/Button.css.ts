@@ -1,7 +1,7 @@
-import { style } from '@vanilla-extract/css';
-import { theme } from '../../theme/theme.css';
+import { style } from '@vanilla-extract/css'
+import { theme } from '../../theme/theme.css'
 
-export const fullWidth = style({ width: '100%' });
+export const fullWidth = style({ width: '100%' })
 
 export const buttonStyles = style({
   boxSizing: 'border-box',
@@ -45,4 +45,4 @@ export const buttonStyles = style({
       boxShadow: `0 0 0 2px ${theme.colors.inverse}, 0 0 0 4px ${theme.colors.normal}`,
     },
   },
-});
+})
