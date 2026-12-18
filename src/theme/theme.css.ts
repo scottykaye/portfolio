@@ -68,7 +68,7 @@ const lightTheme = {
     disabled: '#555555',
     inverse: '#ffffff',
     // gradient: ' #4158d0, #c850c0, #ffcc70',
-    gradient: ' #4158d0, #c850c0, #ffcc70',
+    gradient: '#4158d0, #c850c0, #ffcc70',
   },
 }
 
